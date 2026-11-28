@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PE Leave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>PE Leave</h1>
+
+  <section class="card">
+    <label for="name">Your name</label>
+    <input id="name" placeholder="e.g. Suria" autocomplete="name">
+
+    <label>Type</label>
+    <div class="chips" id="chips"></div>
+
+    <div id="evwrap" hidden>
+      <label for="ev">Training / conference name</label>
+      <input id="ev" placeholder="e.g. Fintech">
+    </div>
+
+    <div class="two">
+      <div><label for="s">From</label><input type="date" id="s"></div>
+      <div><label for="e">To (optional)</label><input type="date" id="e"></div>
+    </div>
+
+    <label for="h">Half day?</label>
+    <select id="h">
+      <option value="">Full day</option>
+      <option value="AM">Half day – AM</option>
+      <option value="PM">Half day – PM</option>
+    </select>
+
+    <button class="btn" id="submit" disabled>Save entry</button>
+    <p class="msg" id="msg" role="status"></p>
+    <a class="btn alt" id="wa" target="_blank" rel="noopener" hidden>Post updated list to WhatsApp group</a>
+  </section>
+
+  <section class="card">
+    <div class="nav">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <strong id="mlabel"></strong>
+      <button id="next" aria-label="Next month">›</button>
+    </div>
+    <div id="board"><p class="empty">Loading…</p></div>
+    <a class="btn alt" id="wa2" target="_blank" rel="noopener">Share month list to WhatsApp</a>
+  </section>
+
+  <a class="btn alt" target="_blank" rel="noopener" href="https://chat.whatsapp.com/Ba1FjmjpKecKtpYi4xl12J?s=cl&p=a&iam=2">Open WhatsApp group</a>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
