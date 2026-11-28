@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import November entries</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:16px;max-width:560px;margin:auto}
+button{width:100%;min-height:48px;font:inherit;font-weight:600;border:0;border-radius:12px;background:#16a34a;color:#fff;margin:12px 0}
+button:disabled{opacity:.5}
+pre{white-space:pre-wrap;background:#f1f3f5;padding:12px;border-radius:10px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Import November 2026 entries</h1>
+<p>Tap once. It adds the 20 entries from the old list. Running it twice will not create duplicates. Delete this file from GitHub afterwards.</p>
+<button id="go">Import entries</button>
+<pre id="log">Ready.</pre>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const M = "2026-11";
+const d = n => `${M}-${String(n).padStart(2, "0")}`;
+// [name, cat, startDay, endDay|null, half, event]
+const rows = [
+  ["Syah","Training",17,20,"","Fintech"],
+  ["Azahari","AL",5,null,"",""],
+  ["Firah","EL",2,null,"",""],
+  ["Suria","AL",6,null,"PM",""],
+  ["Suria","AL",10,null,"",""],
+  ["Azahari","CL",6,null,"",""],
+  ["Firah","AL",6,11,"",""],
+  ["Firah","AL",30,null,"",""],
+  ["Azahari","AL",10,null,"",""],
+  ["Suria","AL",12,null,"PM",""],
+  ["Babe","AL",18,null,"",""],
+  ["Suria","AL",23,null,"",""],
+  ["Azahari","AL",24,null,"",""],
+  ["Syah","AL",27,null,"",""],
+  ["Firah","MBL",23,27,"",""],
+  ["Syah","MC",16,null,"",""],
+  ["Babe","WFH",2,null,"AM",""],
+  ["Babe","WFH",11,null,"AM",""],
+  ["Babe","WFH",19,null,"",""],
+  ["Babe","WFH",24,null,"AM",""]
+];
+
+const log = t => { document.getElementById("log").textContent += "\n" + t; };
+
+document.getElementById("go").onclick = async (ev) => {
+  ev.target.disabled = true;
+  try {
+    // reuse the Firebase keys already in app.js
+    const src = await (await fetch("app.js")).text();
+    const m = src.match(/const firebaseConfig\s*=\s*(\{[\s\S]*?\});/);
+    if (!m) throw new Error("Could not find firebaseConfig in app.js");
+    const cfg = new Function("return " + m[1])();
+    const db = getFirestore(initializeApp(cfg));
+    let ok = 0, skipped = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const [name, cat, s, e, half, event] = rows[i];
+      const id = "seed" + String(i + 1).padStart(2, "0");
+      try {
+        await setDoc(doc(db, "leave", id), {
+          name, cat, event, start: d(s), end: e ? d(e) : "", half,
+          month: M, created: i + 1
+        });
+        ok++;
+      } catch (err) { skipped++; }
+    }
+    log(`Added ${ok}. Already there or blocked: ${skipped}.`);
+    if (ok === 0 && skipped > 0) log("If nothing was added, check your Firestore rules allow create on the 'leave' collection.");
+  } catch (err) {
+    log("Error: " + err.message);
+  }
+};
+</script>
+</body>
+</html>
