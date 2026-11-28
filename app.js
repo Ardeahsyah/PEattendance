@@ -4,13 +4,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* 1) PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web app) */
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "AIzaSyBoE3mMlt_BtmIpWek3kkg2F7j9nJAWvak",
+  authDomain: "pe-leave.firebaseapp.com",
+  projectId: "pe-leave",
+  storageBucket: "pe-leave.firebasestorage.app",
+  messagingSenderId: "397866741972",
+  appId: "1:397866741972:web:d340d0681b7a7bffbc4b41"
 };
 
 const db = getFirestore(initializeApp(firebaseConfig));
